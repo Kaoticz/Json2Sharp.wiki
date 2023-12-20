@@ -1,20 +1,22 @@
-This page lists the settings available for the `--config`/`-c` option.
+This page lists the options available for the `--config`/`-c` argument.  
+To use the options, just type them in sequence after the `--config`/`-c` argument.
 
 Example usage:
 `json2sharp -i SomeFile.json -c csharp class internal ntj set`
 
-Supported languages:
+## Supported Languages
 
 | Language           |
 |:-------------------|
 | `csharp` (default) |
 
-Language options:
+## Language Options
 
+### csharp
 <table>
     <tr>
-        <td><b>csharp</b></td>
-        <td></td>
+        <td><b>Language</b></td>
+        <td><code>csharp</code></td>
     </tr>
     <tr>
         <td rowspan="3">Structure</td>
