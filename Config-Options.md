@@ -1,5 +1,5 @@
 This page lists the options available for the `--config`/`-c` argument.  
-To use the options, just type them in sequence after the `--config`/`-c` argument.
+To use the options, just type them in sequence after the `--config`/`-c` argument, within quotation marks.
 
 Example usage:
 `json2sharp -i SomeFile.json -c "csharp class internal ntj set"`
@@ -13,11 +13,11 @@ Example usage:
 
 ## Language Options
 
-### csharp
+### C#
 <table>
     <tr>
         <td><b>Language</b></td>
-        <td><code>csharp</code></td>
+        <td><code>cs</code> or <code>csharp</code></td>
     </tr>
     <tr>
         <td rowspan="3">Structure</td>
@@ -78,11 +78,11 @@ Example usage:
     </tr>
 </table>
 
-### python
+### Python
 <table>
     <tr>
         <td><b>Language</b></td>
-        <td><code>python</code></td>
+        <td><code>py</code> or <code>python</code></td>
     </tr>
     <tr>
         <td rowspan="2">Type Hints</td>
