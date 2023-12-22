@@ -2,13 +2,14 @@ This page lists the options available for the `--config`/`-c` argument.
 To use the options, just type them in sequence after the `--config`/`-c` argument.
 
 Example usage:
-`json2sharp -i SomeFile.json -c csharp class internal ntj set`
+`json2sharp -i SomeFile.json -c "csharp class internal ntj set"`
 
 ## Supported Languages
 
-| Language           |
-|:-------------------|
-| `csharp` (default) |
+| Language                   |
+|:---------------------------|
+| `cs` or `csharp` (default) |
+| `py` or `python`           |
 
 ## Language Options
 
@@ -74,5 +75,31 @@ Example usage:
     </tr>
     <tr>
         <td><code>tab</code></td>
+    </tr>
+</table>
+
+### python
+<table>
+    <tr>
+        <td><b>Language</b></td>
+        <td><code>python</code></td>
+    </tr>
+    <tr>
+        <td rowspan="2">Type Hints</td>
+        <td><code>th</code> or <code>typehints (default)</td>
+    </tr>
+    <tr>
+        <td><code>nth</code> or <code>notypehints</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Indentation Character</td>
+        <td><code>space</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>tab</code></td>
+    </tr>
+    <tr>
+        <td>Indentation Character Amount</td>
+        <td><code>ind4</code> (default - change the number to get more or less indentation)</td>
     </tr>
 </table>
