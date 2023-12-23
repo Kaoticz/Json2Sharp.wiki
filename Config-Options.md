@@ -49,11 +49,14 @@ Example usage:
         <td><code>privateprotected</code></td>
     </tr>
     <tr>
-        <td rowspan="2">Serializer</td>
+        <td rowspan="3">Serialization Attribute</td>
         <td><code>stj</code> or <code>systemtextjson</code> (default)</td>
     </tr>
     <tr>
         <td><code>ntj</code> or <code>newtonsoft</code> or <code>newtonsoftjson</code></td>
+    </tr>
+    <tr>
+        <td><code>noatt</code> or <code>noattribute</code></td>
     </tr>
     <tr>
         <td rowspan="2">Setter</td>
