@@ -103,6 +103,6 @@ Example usage:
     </tr>
     <tr>
         <td>Indentation Character Amount</td>
-        <td><code>ind4</code> (default - change the number to get more or less indentation)</td>
+        <td><code>ind:4</code> (default - change the number to get more or less indentation)</td>
     </tr>
 </table>
