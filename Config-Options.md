@@ -89,7 +89,7 @@ Example usage:
     </tr>
     <tr>
         <td rowspan="2">Type Hints</td>
-        <td><code>th</code> or <code>typehints (default)</td>
+        <td><code>th</code> or <code>typehints</code> (default)</td>
     </tr>
     <tr>
         <td><code>nth</code> or <code>notypehints</td>
