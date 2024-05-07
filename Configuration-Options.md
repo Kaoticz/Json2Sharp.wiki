@@ -73,11 +73,15 @@ Example usage:
         <td><code>notsealed</code></td>
     </tr>
     <tr>
-        <td rowspan="2">Indentation</td>
+        <td rowspan="2">Indentation Character</td>
         <td><code>space</code> (default)</td>
     </tr>
     <tr>
         <td><code>tab</code></td>
+    </tr>
+    <tr>
+        <td>Indentation Character Amount</td>
+        <td><code>ind:4</code> (default - change the number to get more or less indentation)</td>
     </tr>
 </table>
 
@@ -95,18 +99,18 @@ Example usage:
         <td><code>nth</code> or <code>notypehints</td>
     </tr>
     <tr>
-        <td rowspan="2">Indentation Character</td>
-        <td><code>space</code> (default)</td>
-    </tr>
-    <tr>
-        <td><code>tab</code></td>
-    </tr>
-    <tr>
         <td rowspan="2">Data Class</td>
         <td><code>dc</code> or <code>dataclass</code> (default)</td>
     </tr>
     <tr>
         <td><code>ndc</code> or <code>nodataclass</code></td>
+    </tr>
+    <tr>
+        <td rowspan="2">Indentation Character</td>
+        <td><code>space</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>tab</code></td>
     </tr>
     <tr>
         <td>Indentation Character Amount</td>
