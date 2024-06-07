@@ -59,6 +59,13 @@ Example usage:
         <td><code>noatt</code> or <code>noattribute</code></td>
     </tr>
     <tr>
+        <td rowspan="2">Required Property</td>
+        <td><code>required</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>notrequired</code></td>
+    </tr>
+    <tr>
         <td rowspan="2">Setter</td>
         <td><code>init</code> (default)</td>
     </tr>
