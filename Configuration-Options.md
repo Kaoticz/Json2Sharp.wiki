@@ -113,6 +113,13 @@ Example usage:
         <td><code>ndc</code> or <code>nodataclass</code></td>
     </tr>
     <tr>
+        <td rowspan="2">Nullable Type Hints</td>
+        <td><code>nopt</code> or <code>nopotional</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>opt</code> or <code>optional</code></td>
+    </tr>
+    <tr>
         <td rowspan="2">Indentation Character</td>
         <td><code>space</code> (default)</td>
     </tr>
