@@ -6,10 +6,10 @@ Example usage:
 
 ## Supported Languages
 
-| Language                   |
-|:---------------------------|
-| `cs` or `csharp` (default) |
-| `py` or `python`           |
+| Language          | Argument                   |
+|:------------------|:---------------------------|
+| [C#](#c)          | `cs` or `csharp` (default) |
+| [Python](#python) | `py` or `python`           |
 
 ## Language Options
 
