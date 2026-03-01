@@ -113,6 +113,13 @@ Example usage:
         <td><code>ndc</code> or <code>nodataclass</code></td>
     </tr>
     <tr>
+        <td rowspan="2">Pydantic Class</td>
+        <td><code>nopyd</code> or <code>nopydantic</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>pyd</code> or <code>pydantic</code></td>
+    </tr>
+    <tr>
         <td rowspan="2">Nullable Type Hints</td>
         <td><code>nopt</code> or <code>nopotional</code> (default)</td>
     </tr>
