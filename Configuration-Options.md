@@ -9,6 +9,7 @@ Example usage:
 | Language          | Argument                   |
 |:------------------|:---------------------------|
 | [C#](#c)          | `cs` or `csharp` (default) |
+| [Java](#java)     | `java`                     |
 | [Python](#python) | `py` or `python`           |
 
 ## Language Options
@@ -92,6 +93,64 @@ Example usage:
     </tr>
 </table>
 
+### Java
+<table>
+    <tr>
+        <td><b>Language</b></td>
+        <td><code>java</code></td>
+    </tr>
+    <tr>
+        <td rowspan="2">Structure</td>
+        <td><code>record</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>class</code></td>
+    </tr>
+    <tr>
+        <td rowspan="4">Serialization Annotation</td>
+        <td><code>jackson</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>gson</code></td>
+    </tr>
+    <tr>
+        <td><code>moshi</code></td>
+    </tr>
+    <tr>
+        <td><code>noann</code> or <code>noannotation</code></td>
+    </tr>
+    <tr>
+        <td rowspan="6">Nullability Annotation</td>
+        <td><code>nonull</code> or <code>nonullability</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>jakarta</code></td>
+    </tr>
+    <tr>
+        <td><code>jspecify</code></td>
+    </tr>
+    <tr>
+        <td><code>jetbrains</code></td>
+    </tr>
+    <tr>
+        <td><code>lombok</code></td>
+    </tr>
+    <tr>
+        <td><code>findbugs</code></td>
+    </tr>
+    <tr>
+        <td rowspan="2">Indentation Character</td>
+        <td><code>space</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>tab</code></td>
+    </tr>
+    <tr>
+        <td>Indentation Character Amount</td>
+        <td><code>ind:4</code> (default - change the number to get more or less indentation)</td>
+    </tr>
+</table>
+
 ### Python
 <table>
     <tr>
@@ -103,7 +162,7 @@ Example usage:
         <td><code>th</code> or <code>typehints</code> (default)</td>
     </tr>
     <tr>
-        <td><code>nth</code> or <code>notypehints</td>
+        <td><code>nth</code> or <code>notypehints</code></td>
     </tr>
     <tr>
         <td rowspan="2">Data Class</td>
