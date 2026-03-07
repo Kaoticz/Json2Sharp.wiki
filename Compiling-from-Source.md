@@ -1,5 +1,5 @@
 ## Prerequisites
-- [.NET SDK][Dotnet] 8.0 or higher
+- [.NET SDK][Dotnet] 10.0 or higher
 - Install [Git] or download this repository [manually][RepoClone].
 
 ## Steps
