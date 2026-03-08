@@ -10,6 +10,7 @@ Example usage:
 |:------------------|:---------------------------|
 | [C#](#c)          | `cs` or `csharp` (default) |
 | [Java](#java)     | `java`                     |
+| [Kotlin](#kotlin) | `kt` or `kotlin`           |
 | [Python](#python) | `py` or `python`           |
 
 ## Language Options
@@ -137,6 +138,41 @@ Example usage:
     </tr>
     <tr>
         <td><code>findbugs</code></td>
+    </tr>
+    <tr>
+        <td rowspan="2">Indentation Character</td>
+        <td><code>space</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>tab</code></td>
+    </tr>
+    <tr>
+        <td>Indentation Character Amount</td>
+        <td><code>ind:4</code> (default - change the number to get more or less indentation)</td>
+    </tr>
+</table>
+
+### Kotlin
+<table>
+    <tr>
+        <td><b>Language</b></td>
+        <td><code>kt</code> or <code>kotlin</code></td>
+    </tr>
+    <tr>
+        <td rowspan="5">Serialization Annotation</td>
+        <td><code>kotlinx</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>jackson</code></td>
+    </tr>
+    <tr>
+        <td><code>gson</code></td>
+    </tr>
+    <tr>
+        <td><code>moshi</code></td>
+    </tr>
+    <tr>
+        <td><code>noann</code> or <code>noannotation</code></td>
     </tr>
     <tr>
         <td rowspan="2">Indentation Character</td>
