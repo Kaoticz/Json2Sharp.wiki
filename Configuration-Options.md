@@ -4,6 +4,8 @@ To use the options, just type them in sequence after the `--config`/`-c` argumen
 Example usage:
 `json2sharp -i SomeFile.json -c "csharp class internal ntj set"`
 
+Options are not case-sensitive and can be typed in any order. Options that are invalid or contradict each other are rejected, see [Validation](#validation).
+
 ## Supported Languages
 
 | Language          | Argument                   |
@@ -12,6 +14,7 @@ Example usage:
 | [Java](#java)     | `java`                     |
 | [Kotlin](#kotlin) | `kt` or `kotlin`           |
 | [Python](#python) | `py` or `python`           |
+| [Rust](#rust)     | `rs` or `rust`             |
 
 ## Language Options
 
@@ -90,7 +93,7 @@ Example usage:
     </tr>
     <tr>
         <td>Indentation Character Amount</td>
-        <td><code>ind:4</code> (default - change the number to get more or less indentation)</td>
+        <td><code>ind:4</code> (default - change the number to get more or less indentation, up to 16)</td>
     </tr>
 </table>
 
@@ -148,7 +151,7 @@ Example usage:
     </tr>
     <tr>
         <td>Indentation Character Amount</td>
-        <td><code>ind:4</code> (default - change the number to get more or less indentation)</td>
+        <td><code>ind:4</code> (default - change the number to get more or less indentation, up to 16)</td>
     </tr>
 </table>
 
@@ -183,7 +186,7 @@ Example usage:
     </tr>
     <tr>
         <td>Indentation Character Amount</td>
-        <td><code>ind:4</code> (default - change the number to get more or less indentation)</td>
+        <td><code>ind:4</code> (default - change the number to get more or less indentation, up to 16)</td>
     </tr>
 </table>
 
@@ -204,7 +207,6 @@ Example usage:
         <td><code>class</code></td>
     </tr>
     <tr>
-    <tr>
         <td rowspan="2">Type Hints</td>
         <td><code>th</code> or <code>typehints</code> (default)</td>
     </tr>
@@ -213,7 +215,7 @@ Example usage:
     </tr>
     <tr>
         <td rowspan="2">Nullable Type Hints</td>
-        <td><code>nopt</code> or <code>nopotional</code> (default)</td>
+        <td><code>nopt</code> or <code>nooptional</code> (default)</td>
     </tr>
     <tr>
         <td><code>opt</code> or <code>optional</code></td>
@@ -227,6 +229,66 @@ Example usage:
     </tr>
     <tr>
         <td>Indentation Character Amount</td>
-        <td><code>ind:4</code> (default - change the number to get more or less indentation)</td>
+        <td><code>ind:4</code> (default - change the number to get more or less indentation, up to 16)</td>
     </tr>
 </table>
+
+### Rust
+<table>
+    <tr>
+        <td><b>Language</b></td>
+        <td><code>rs</code> or <code>rust</code></td>
+    </tr>
+    <tr>
+        <td rowspan="3">Visibility</td>
+        <td><code>pub</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>crate</code></td>
+    </tr>
+    <tr>
+        <td><code>private</code></td>
+    </tr>
+    <tr>
+        <td>Derives</td>
+        <td><code>derive:debug,clone,partialeq</code> (default - change the comma-separated list to derive other traits, or use <code>derive:</code> to derive none)<br>Available traits: <code>debug</code>, <code>clone</code>, <code>partialeq</code>, <code>eq</code>, <code>hash</code>, <code>default</code></td>
+    </tr>
+    <tr>
+        <td rowspan="2">Indentation Character</td>
+        <td><code>space</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>tab</code></td>
+    </tr>
+    <tr>
+        <td>Indentation Character Amount</td>
+        <td><code>ind:4</code> (default - change the number to get more or less indentation, up to 16)</td>
+    </tr>
+</table>
+
+## Validation
+
+If there is a problem with the options, `json2sharp` prints all problems it found and exits with code `3`.
+
+The following is rejected:
+- Options that do not exist.
+- Options that belong to another language, such as `pydantic` with C#. C# is the selected language when none is specified.
+- Different options of the same group, such as `class struct`, `ind:2 ind:8` or more than one language.
+- Indentation amounts that are not a whole number from 0 to 16, such as `ind:abc`, `ind:-1` or `ind:17`.
+- Rust traits that are not in the list of available traits.
+- Options that have no effect when used together:
+
+| Language | Options                 | Cannot be used with                                                                  |
+|:---------|:------------------------|:-------------------------------------------------------------------------------------|
+| C#       | `sealed` or `notsealed` | `struct`                                                                             |
+| C#       | `notrequired`           | `record` with `init`, which are the defaults. Use `class`, `struct` or `set` with it |
+| Python   | `nth` or `notypehints`  | `dc`, `dataclass`, `pyd`, `pydantic`, `opt` or `optional`                            |
+
+Repeating an option is allowed, and so is using different names for the same option. For example, `ntj newtonsoft` is the same as `ntj`.
+
+### Other Arguments
+
+These problems also exit with code `3`:
+- Using `--json`/`-j` and `--input`/`-i` at the same time.
+- Blank values for `--input`/`-i`, `--output`/`-o`, `--name`/`-n`, `--json`/`-j` or `--config`/`-c`. A completely empty `--input`/`-i` exits with code `1` instead.
+- An `--output`/`-o` path that ends with the file extension of another supported language, such as `Thing.py` when the selected language is C#. If the path has no extension, or has one that does not belong to a supported language, the correct extension is added to it.
