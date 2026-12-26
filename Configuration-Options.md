@@ -4,7 +4,7 @@ To use the options, just type them in sequence after the `--config`/`-c` argumen
 Example usage:
 `json2sharp -i SomeFile.json -c "csharp class internal ntj set"`
 
-Options are not case-sensitive and can be typed in any order. Options that are invalid or contradict each other are rejected, see [Validation](#validation).
+Options are not case-sensitive, except for the names after `dict:`, and can be typed in any order. Options that are invalid or contradict each other are rejected, see [Validation](#validation).
 
 ## Supported Languages
 
@@ -16,7 +16,66 @@ Options are not case-sensitive and can be typed in any order. Options that are i
 | [Python](#python) | `py` or `python`           |
 | [Rust](#rust)     | `rs` or `rust`             |
 
+## Global Options
+
+These options work the same way in all languages, except where noted.
+
+<table>
+    <tr>
+        <td rowspan="2">Date Detection</td>
+        <td><code>date</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>nodate</code></td>
+    </tr>
+    <tr>
+        <td rowspan="2">GUID Detection</td>
+        <td><code>guid</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>noguid</code></td>
+    </tr>
+    <tr>
+        <td rowspan="2">Duration Detection<br>(C#, Java and Kotlin only)</td>
+        <td><code>duration</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>noduration</code></td>
+    </tr>
+    <tr>
+        <td rowspan="2">Identical Types</td>
+        <td><code>nomerge</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>merge</code></td>
+    </tr>
+    <tr>
+        <td rowspan="2">Dictionary Detection</td>
+        <td><code>dict</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>nodict</code></td>
+    </tr>
+    <tr>
+        <td>Dictionary Names</td>
+        <td><code>dict:</code> followed by the comma-separated names of the properties that are always dictionaries, such as <code>dict:users,orders</code> (default - none)</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Indentation Character</td>
+        <td><code>space</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>tab</code></td>
+    </tr>
+    <tr>
+        <td>Indentation Character Amount</td>
+        <td><code>ind:4</code> (default - change the number to get more or less indentation, up to 16)</td>
+    </tr>
+</table>
+
 ## Language Options
+
+These options are specific to each language. All languages also accept the [global options](#global-options).
 
 ### C#
 <table>
@@ -35,23 +94,11 @@ Options are not case-sensitive and can be typed in any order. Options that are i
         <td><code>struct</code></td>
     </tr>
     <tr>
-        <td rowspan="6">Accessibility</td>
+        <td rowspan="2">Accessibility</td>
         <td><code>public</code> (default)</td>
     </tr>
     <tr>
         <td><code>internal</code></td>
-    </tr>
-    <tr>
-        <td><code>protected</code></td>
-    </tr>
-    <tr>
-        <td><code>private</code></td>
-    </tr>
-    <tr>
-        <td><code>protectedinternal</code></td>
-    </tr>
-    <tr>
-        <td><code>privateprotected</code></td>
     </tr>
     <tr>
         <td rowspan="3">Serialization Attribute</td>
@@ -83,17 +130,6 @@ Options are not case-sensitive and can be typed in any order. Options that are i
     </tr>
     <tr>
         <td><code>notsealed</code></td>
-    </tr>
-    <tr>
-        <td rowspan="2">Indentation Character</td>
-        <td><code>space</code> (default)</td>
-    </tr>
-    <tr>
-        <td><code>tab</code></td>
-    </tr>
-    <tr>
-        <td>Indentation Character Amount</td>
-        <td><code>ind:4</code> (default - change the number to get more or less indentation, up to 16)</td>
     </tr>
 </table>
 
@@ -142,17 +178,6 @@ Options are not case-sensitive and can be typed in any order. Options that are i
     <tr>
         <td><code>findbugs</code></td>
     </tr>
-    <tr>
-        <td rowspan="2">Indentation Character</td>
-        <td><code>space</code> (default)</td>
-    </tr>
-    <tr>
-        <td><code>tab</code></td>
-    </tr>
-    <tr>
-        <td>Indentation Character Amount</td>
-        <td><code>ind:4</code> (default - change the number to get more or less indentation, up to 16)</td>
-    </tr>
 </table>
 
 ### Kotlin
@@ -183,17 +208,6 @@ Options are not case-sensitive and can be typed in any order. Options that are i
     </tr>
     <tr>
         <td><code>builtin</code></td>
-    </tr>
-    <tr>
-        <td rowspan="2">Indentation Character</td>
-        <td><code>space</code> (default)</td>
-    </tr>
-    <tr>
-        <td><code>tab</code></td>
-    </tr>
-    <tr>
-        <td>Indentation Character Amount</td>
-        <td><code>ind:4</code> (default - change the number to get more or less indentation, up to 16)</td>
     </tr>
 </table>
 
@@ -227,17 +241,6 @@ Options are not case-sensitive and can be typed in any order. Options that are i
     <tr>
         <td><code>opt</code> or <code>optional</code></td>
     </tr>
-    <tr>
-        <td rowspan="2">Indentation Character</td>
-        <td><code>space</code> (default)</td>
-    </tr>
-    <tr>
-        <td><code>tab</code></td>
-    </tr>
-    <tr>
-        <td>Indentation Character Amount</td>
-        <td><code>ind:4</code> (default - change the number to get more or less indentation, up to 16)</td>
-    </tr>
 </table>
 
 ### Rust
@@ -260,17 +263,6 @@ Options are not case-sensitive and can be typed in any order. Options that are i
         <td>Derives</td>
         <td><code>derive:debug,clone,partialeq</code> (default - change the comma-separated list to derive other traits, or use <code>derive:</code> to derive none)<br>Available traits: <code>debug</code>, <code>clone</code>, <code>partialeq</code>, <code>eq</code>, <code>hash</code>, <code>default</code></td>
     </tr>
-    <tr>
-        <td rowspan="2">Indentation Character</td>
-        <td><code>space</code> (default)</td>
-    </tr>
-    <tr>
-        <td><code>tab</code></td>
-    </tr>
-    <tr>
-        <td>Indentation Character Amount</td>
-        <td><code>ind:4</code> (default - change the number to get more or less indentation, up to 16)</td>
-    </tr>
 </table>
 
 ## Validation
@@ -283,6 +275,7 @@ The following is rejected:
 - Different options of the same group, such as `class struct`, `ind:2 ind:8` or more than one language.
 - Indentation amounts that are not a whole number from 0 to 16, such as `ind:abc`, `ind:-1` or `ind:17`.
 - Rust traits that are not in the list of available traits.
+- `dict:` without any name.
 - Options that have no effect when used together:
 
 | Language | Options                   | Cannot be used with                                                                  |
@@ -299,4 +292,15 @@ Repeating an option is allowed, and so is using different names for the same opt
 These problems also exit with code `3`:
 - Using `--json`/`-j` and `--input`/`-i` at the same time.
 - Blank values for `--input`/`-i`, `--output`/`-o`, `--name`/`-n`, `--json`/`-j` or `--config`/`-c`. A completely empty `--input`/`-i` exits with code `1` instead.
+- A `--name`/`-n` that is not a valid type name in the selected language: it has to be an identifier that is neither a keyword nor a name used by the generated code, such as `String` or `List`. Valid names are used exactly as they were typed, even if their casing is unusual.
 - An `--output`/`-o` path that ends with the file extension of another supported language, such as `Thing.py` when the selected language is C#. If the path has no extension, or has one that does not belong to a supported language, the correct extension is added to it.
+
+The name of the root type is defined by the first of these that was provided:
+1. The value of `--name`/`-n`.
+2. The file name of `--output`/`-o`.
+3. The file name of `--input`/`-i`.
+4. `Root`.
+
+File names are converted to a valid type name, in the same way as the names of nested types. For example, `my-file.json` becomes `MyFile`, and `2024.json` becomes `_2024`. If the result is reserved by the language, it is prefixed with `Root`, so `string.json` becomes `RootString` in C#.
+
+The JSON data must have at least one property. Inputs such as `{}` and `[{}]` exit with code `1`, because there is nothing to infer a type from.
