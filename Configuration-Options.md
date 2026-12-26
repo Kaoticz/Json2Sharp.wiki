@@ -8,13 +8,14 @@ Options are not case-sensitive, except for the names after `dict:`, and can be t
 
 ## Supported Languages
 
-| Language          | Argument                   |
-|:------------------|:---------------------------|
-| [C#](#c)          | `cs` or `csharp` (default) |
-| [Java](#java)     | `java`                     |
-| [Kotlin](#kotlin) | `kt` or `kotlin`           |
-| [Python](#python) | `py` or `python`           |
-| [Rust](#rust)     | `rs` or `rust`             |
+| Language                  | Argument                   |
+|:--------------------------|:---------------------------|
+| [C#](#c)                  | `cs` or `csharp` (default) |
+| [Java](#java)             | `java`                     |
+| [Kotlin](#kotlin)         | `kt` or `kotlin`           |
+| [Python](#python)         | `py` or `python`           |
+| [Rust](#rust)             | `rs` or `rust`             |
+| [TypeScript](#typescript) | `ts` or `typescript`       |
 
 ## Global Options
 
@@ -22,14 +23,14 @@ These options work the same way in all languages, except where noted.
 
 <table>
     <tr>
-        <td rowspan="2">Date Detection</td>
+        <td rowspan="2">Date Detection<br>(in TypeScript, <code>zod</code> only)</td>
         <td><code>date</code> (default)</td>
     </tr>
     <tr>
         <td><code>nodate</code></td>
     </tr>
     <tr>
-        <td rowspan="2">GUID Detection</td>
+        <td rowspan="2">GUID Detection<br>(in TypeScript, <code>zod</code> only)</td>
         <td><code>guid</code> (default)</td>
     </tr>
     <tr>
@@ -74,8 +75,6 @@ These options work the same way in all languages, except where noted.
 </table>
 
 ## Language Options
-
-These options are specific to each language. All languages also accept the [global options](#global-options).
 
 ### C#
 <table>
@@ -265,6 +264,56 @@ These options are specific to each language. All languages also accept the [glob
     </tr>
 </table>
 
+### TypeScript
+<table>
+    <tr>
+        <td><b>Language</b></td>
+        <td><code>ts</code> or <code>typescript</code></td>
+    </tr>
+    <tr>
+        <td rowspan="3">Structure</td>
+        <td><code>interface</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>type</code></td>
+    </tr>
+    <tr>
+        <td><code>zod</code> (needs Zod 4)</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Export</td>
+        <td><code>export</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>noexport</code></td>
+    </tr>
+    <tr>
+        <td rowspan="2">Mutability</td>
+        <td><code>mutable</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>readonly</code> (with <code>zod</code>, the parsed data is also frozen at run time)</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Unknown Type</td>
+        <td><code>unknown</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>any</code></td>
+    </tr>
+    <tr>
+        <td rowspan="2">Zod Dates<br>(<code>zod</code> only)</td>
+        <td><code>isodate</code> (default - dates are validated, but remain strings)</td>
+    </tr>
+    <tr>
+        <td><code>jsdate</code> (dates with a time and an offset are converted to <code>Date</code>, all others remain strings)</td>
+    </tr>
+</table>
+
+With `interface` and `type`, dates and GUIDs are always `string`, because `JSON.parse` does not convert them.
+
+With `noexport`, files that have interfaces or type aliases are global scripts to TypeScript. Types with the name of a built-in one, such as `Node`, can clash or be merged with it.
+
 ## Validation
 
 If there is a problem with the options, `json2sharp` prints all problems it found and exits with code `3`.
@@ -278,12 +327,14 @@ The following is rejected:
 - `dict:` without any name.
 - Options that have no effect when used together:
 
-| Language | Options                   | Cannot be used with                                                                  |
-|:---------|:--------------------------|:-------------------------------------------------------------------------------------|
-| C#       | `sealed` or `notsealed`   | `struct`                                                                             |
-| C#       | `notrequired`             | `record` with `init`, which are the defaults. Use `class`, `struct` or `set` with it |
-| Kotlin   | `contextual` or `builtin` | `jackson`, `gson`, `moshi`, `noann` or `noannotation`                                |
-| Python   | `nth` or `notypehints`    | `dc`, `dataclass`, `pyd`, `pydantic`, `opt` or `optional`                            |
+| Language   | Options                              | Cannot be used with                                                                  |
+|:-----------|:-------------------------------------|:-------------------------------------------------------------------------------------|
+| C#         | `sealed` or `notsealed`              | `struct`                                                                             |
+| C#         | `notrequired`                        | `record` with `init`, which are the defaults. Use `class`, `struct` or `set` with it |
+| Kotlin     | `contextual` or `builtin`            | `jackson`, `gson`, `moshi`, `noann` or `noannotation`                                |
+| Python     | `nth` or `notypehints`               | `dc`, `dataclass`, `pyd`, `pydantic`, `opt` or `optional`                            |
+| TypeScript | `date`, `nodate`, `guid` or `noguid` | `interface`, which is the default, or `type`. Use `zod` with it                      |
+| TypeScript | `isodate` or `jsdate`                | `interface`, which is the default, `type` or `nodate`. Use `zod` with it             |
 
 Repeating an option is allowed, and so is using different names for the same option. For example, `ntj newtonsoft` is the same as `ntj`.
 
