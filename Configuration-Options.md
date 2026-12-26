@@ -178,6 +178,13 @@ Options are not case-sensitive and can be typed in any order. Options that are i
         <td><code>noann</code> or <code>noannotation</code></td>
     </tr>
     <tr>
+        <td rowspan="2">Kotlinx Type Handling</td>
+        <td><code>contextual</code> (default)</td>
+    </tr>
+    <tr>
+        <td><code>builtin</code></td>
+    </tr>
+    <tr>
         <td rowspan="2">Indentation Character</td>
         <td><code>space</code> (default)</td>
     </tr>
@@ -278,11 +285,12 @@ The following is rejected:
 - Rust traits that are not in the list of available traits.
 - Options that have no effect when used together:
 
-| Language | Options                 | Cannot be used with                                                                  |
-|:---------|:------------------------|:-------------------------------------------------------------------------------------|
-| C#       | `sealed` or `notsealed` | `struct`                                                                             |
-| C#       | `notrequired`           | `record` with `init`, which are the defaults. Use `class`, `struct` or `set` with it |
-| Python   | `nth` or `notypehints`  | `dc`, `dataclass`, `pyd`, `pydantic`, `opt` or `optional`                            |
+| Language | Options                   | Cannot be used with                                                                  |
+|:---------|:--------------------------|:-------------------------------------------------------------------------------------|
+| C#       | `sealed` or `notsealed`   | `struct`                                                                             |
+| C#       | `notrequired`             | `record` with `init`, which are the defaults. Use `class`, `struct` or `set` with it |
+| Kotlin   | `contextual` or `builtin` | `jackson`, `gson`, `moshi`, `noann` or `noannotation`                                |
+| Python   | `nth` or `notypehints`    | `dc`, `dataclass`, `pyd`, `pydantic`, `opt` or `optional`                            |
 
 Repeating an option is allowed, and so is using different names for the same option. For example, `ntj newtonsoft` is the same as `ntj`.
 
